@@ -1,8 +1,13 @@
 # TheHoodZ (THZ) — Official E-Commerce & Management System (UAS)
 
-> **Proyek Akhir (UAS) — Pemrograman Web Tingkat Mahir**  
+> **Proyek Akhir (UAS) — Pemrograman Web Tingkat Mahir (Kelompok AF)**  
 > **Arsitektur:** Backend Laravel REST API (Sanctum Token Auth) + Frontend React SPA (Vite + React Router + Axios + Bootstrap 5)  
 > **Tema:** Sistem Informasi Penjualan (*Streetwear Clothing Brand & Backoffice Management*)
+
+---
+
+**Daftar Kelompok**
+- Radiz Dirganta (2411500107) [ Sendiri ]
 
 ---
 
