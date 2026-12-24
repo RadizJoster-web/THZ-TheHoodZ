@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Migration untuk tabel transaksi pesanan pelanggan.
+ * Migration untuk tabel transaksi pesanan pelanggan (mendukung multi-item).
  */
 return new class extends Migration
 {
@@ -18,8 +18,8 @@ return new class extends Migration
             $table->id();
             $table->string('order_code', 50)->unique();
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-            $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
-            $table->unsignedInteger('quantity');
+            $table->foreignId('product_id')->nullable()->constrained('products')->onDelete('set null');
+            $table->unsignedInteger('quantity')->default(1);
             $table->unsignedBigInteger('total_price');
             $table->text('shipping_address');
             $table->string('payment_proof')->nullable();

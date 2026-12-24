@@ -2,11 +2,10 @@
 
 namespace App\Providers;
 
-use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 
 /**
- * Service provider utama untuk bootstrap konfigurasi aplikasi.
+ * Service provider utama untuk bootstrap konfigurasi backend REST API.
  */
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,11 +18,10 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Mempersiapkan service aplikasi dan pagination Bootstrap 5.
+     * Mempersiapkan service aplikasi.
      */
     public function boot(): void
     {
-        Paginator::useBootstrapFive();
+        //
     }
 }
-

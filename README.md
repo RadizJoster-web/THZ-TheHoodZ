@@ -1,90 +1,72 @@
-# TheHoodZ (THZ) - Official E-Commerce & Management System
+# TheHoodZ (THZ) — Official E-Commerce & Management System (UAS)
 
-> **Tugas Projek UTS Kelompok — Pemrograman Web Tingkat Mahir (Kelompok AF)**  
-> **Tema Pilihan:** Sistem Informasi Penjualan (Clothing Brand & Manajemen Inventaris Terpadu)
-
----
-
-## 1. Deskripsi Aplikasi
-
-**TheHoodZ (THZ)** adalah aplikasi web monolitik _e-commerce & backoffice management system_ yang dirancang khusus untuk brand pakaian _streetwear_ (Baju/T-Shirt, Jacket, Sweater, dan Hoodie). Sistem ini mengintegrasikan dua antarmuka utama dalam satu kesatuan arsitektur MVC Laravel:
-
-1. **Storefront (Area Pelanggan):** Antarmuka belanja publik bertema _Urban Brutalist Streetwear_ (Aksen _Acid Neon Lime `#D4FF00`_ dan tipografi _Anton / Oswald_), dilengkapi katalog dengan filter dinamis, pencarian, detail produk dengan galeri foto interaktif, formulir pembelian langsung (_Direct Checkout_), serta riwayat transaksi pelanggan beserta unggah bukti transfer.
-2. **Backoffice Dashboard (Area Administrator):** Antarmuka manajemen bertema _Sleek Matte Dark SaaS UI_, menyajikan metrik KPI bisnis _real-time_, visualisasi grafik penjualan dan distribusi stok menggunakan **Chart.js**, serta pengelolaan 4 modul CRUD utama menggunakan **DataTables Bootstrap 5**.
-
-Aplikasi dibangun dengan mematuhi prinsip _Clean Code_, standar arsitektur _Single Responsibility_, dan seluruh berkas kode terstruktur rapi di bawah batas 150 baris per file.
+> **Proyek Akhir (UAS) — Pemrograman Web Tingkat Mahir**  
+> **Arsitektur:** Backend Laravel REST API (Sanctum Token Auth) + Frontend React SPA (Vite + React Router + Axios + Bootstrap 5)  
+> **Tema:** Sistem Informasi Penjualan (*Streetwear Clothing Brand & Backoffice Management*)
 
 ---
 
-## 2. Target Pengguna & Hak Akses (Role & Authorization)
+## 1. Deskripsi & Tujuan Aplikasi
 
-Sistem membedakan hak akses pengguna menjadi **2 Role** yang diamankan melalui `RoleMiddleware`:
-
-| Role           | Hak Akses & Kemampuan                                                                                                                                                                                                                                                                                                                                                          | Halaman Utama        |
-| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------- |
-| **`admin`**    | Memiliki akses penuh ke seluruh rute `/admin/*` dan halaman publik. Memantau ringkasan statistik KPI dan grafik penjualan, mengelola modul CRUD Kategori, CRUD Produk (dengan fitur _multi-image upload_ dan _live preview_), memverifikasi pesanan dan bukti bayar (dengan logika pemotongan & pengembalian stok otomatis), serta mengelola akun pengguna dan pembagian role. | `/admin/dashboard`   |
-| **`customer`** | Hanya memiliki hak akses ke storefront publik (`/`), detail produk (`/product/{slug}`), serta area transaksi pelanggan (`/my-orders`). Customer wajib login untuk melakukan _checkout_ langsung dan mengunggah foto bukti transfer bank. Customer **dilarang keras** mengakses seluruh rute `/admin/*` (akan ditolak dengan status `403 Forbidden`).                           | `/` dan `/my-orders` |
+**TheHoodZ (THZ)** adalah aplikasi web e-commerce dan sistem manajemen penjualan pakaian streetwear (*Baju/T-Shirt, Jacket, Sweater, dan Hoodie*) yang dikembangkan dari proyek UTS monolitik Blade menjadi **arsitektur terpisah (decoupled)**:
+1. **Backend (`Laravel REST API`):** Bertanggung jawab atas seluruh logika bisnis, validasi input, otentikasi token (`Laravel Sanctum`), otorisasi berbasis role, pengelolaan upload gambar lokal, dan penyediaan data berformat JSON konsisten melalui API Resources.
+2. **Frontend (`React SPA` di folder `frontend/`):** Bertanggung jawab penuh atas antarmuka pengguna (*Storefront* bertema *Urban Brutalist Dark* dengan aksen Neon Lime `#D4FF00` & *Admin Backoffice* bertema *Sleek Matte Dark SaaS*), navigasi halaman menggunakan `React Router`, pengelolaan state dengan React Hooks (`useState`, `useEffect`, `useContext`), konsumsi API via `Axios`, serta visualisasi grafik menggunakan `Chart.js`.
 
 ---
 
-## 3. Fitur-Fitur Utama Aplikasi (Pemenuhan Spesifikasi UTS)
+## 2. Daftar Pembaruan UAS vs UTS (Alasan & Kesesuaian Ketentuan)
 
-1. **Dashboard Eksekutif Admin:**
-    - **4 KPI Summary Cards:** Total Pendapatan Bersih (Rp), Total Pesanan Masuk (beserta badge pesanan pending), Total Produk & Stok Pakaian, serta Total Pelanggan Terdaftar.
-    - **Grafik Penjualan Bulanan (Chart.js Line/Area Chart):** Menampilkan tren pemasukan selama 6 bulan terakhir dengan gradien halus dan _floating dark tooltip_.
-    - **Grafik Distribusi Stok (Chart.js Doughnut Chart):** Komposisi stok barang siap jual per kategori pakaian.
-    - **Pipeline Status Pesanan:** Multi-segment progress bar & status card (_Pending, Paid, Shipped, Completed_).
-    - **Tabel Cepat:** 5 transaksi pesanan terbaru dan daftar produk dengan stok menipis ($\le 5$ pcs).
-2. **4 Modul Manajemen Data (CRUD Lengkap):**
-    - **CRUD Kategori Pakaian:** Kelola nama, slug URL otomatis, dan deskripsi kategori dengan relasi penghitungan jumlah produk.
-    - **CRUD Produk Pakaian:** Kelola nama, kategori, ukuran (`S, M, L, XL, XXL`), harga satuan, stok, deskripsi, foto cover utama, dan foto galeri detail.
-    - **Multi-Image Uploader & Live Preview:** Form tambah/edit produk mendukung unggah banyak foto sekaligus dengan _live preview_ instan sebelum disimpan.
-    - **CRUD Pesanan & Verifikasi Bukti Bayar:** Filter pesanan berdasarkan status, pratinjau bukti transfer bank, pengubahan status pesanan, dan penyesuaian stok otomatis (_auto-restock_ saat pesanan dibatalkan).
-    - **CRUD Pengguna & Role:** Penambahan akun admin/customer, pembaruan profil/password, serta proteksi keamanan agar admin yang sedang login tidak dapat menghapus akunnya sendiri.
-3. **Pengelolaan Tabel Tingkat Mahir (DataTables):**
-    - Seluruh tabel master admin dilengkapi fitur _Instant Search_, _Sorting_ kolom, _Pagination_, dan _Page Length Selector_.
-4. **Alur Belanja Pelanggan (Customer Direct Checkout Flow):**
-    - Katalog produk responsif (tampilan desktop 5 kartu per baris dan mobile 2 kolom).
-    - Pencarian instan dan penyaringan berdasarkan kategori atau harga.
-    - Halaman detail produk dengan galeri foto sudut pandang berbeda yang proporsional.
-    - Formulir pembelian langsung (_Direct Checkout_) dengan kalkulasi total bayar dinamis dan opsi unggah bukti bayar.
-    - Halaman pesanan saya dengan status transaksi dan modal unggah bukti transfer.
-5. **Autentikasi & Keamanan:**
-    - Registrasi akun customer (`username`, `name`, `email`, `password`).
-    - Login menggunakan email dan password dengan enkripsi hash `bcrypt`.
-    - Proteksi route menggunakan `auth`, `guest`, dan `RoleMiddleware`.
+Bagian ini merangkum seluruh pembaruan yang ditambahkan pada Proyek UAS untuk memenuhi setiap poin ketentuan pada **Panduan Proyek Akhir (UAS)**:
+
+| No | Ketentuan UAS | Pembaruan yang Diterapkan | Alasan & Manfaat Teknis / Bisnis |
+| :---: | :--- | :--- | :--- |
+| **1** | **Arsitektur Backend & Frontend Terpisah** | Memisahkan Laravel menjadi penyedia **REST API murni** (`routes/api.php`) dan membangun **React SPA** baru di folder `frontend/` (menghapus Blade lama). | Memenuhi prinsip *decoupled architecture* sehingga frontend dan backend dapat dikembangkan, diskalakan, dan di-deploy secara independen melalui komunikasi HTTP/JSON. |
+| **2** | **Menambah Database (Minimal 5 Tabel)** | Menambahkan **2 tabel baru**: `cart_items` (Keranjang Belanja) dan `order_items` (Detail Transaksi), sehingga total menjadi **6 tabel utama** (+ `personal_access_tokens` Sanctum). | **Alasan `cart_items`:** Memungkinkan pelanggan menampung beberapa produk sekaligus sebelum checkout (tidak lagi terpaksa beli 1 per 1 seperti di UTS).<br>**Alasan `order_items`:** Memungkinkan 1 transaksi (`orders`) mencatat banyak produk dengan harga satuan & subtotal masing-masing secara akurat. |
+| **3** | **Autentikasi API Berbasis Token** | Memasang **Laravel Sanctum** (`POST /api/login`, `/api/register`, `/api/logout`, `GET /api/me`) dengan Bearer Token dan Axios Interceptor di React. | Session cookie web tidak ideal untuk SPA terpisah; token Sanctum memastikan setiap request API terautentikasi secara stateless dan langsung tidak berlaku (*revoked*) saat logout. |
+| **4** | **Otorisasi & Protected API** | Memperbarui `RoleMiddleware` agar merespons JSON `401`/`403` serta menambahkan `ProtectedRoute` dan `AdminRoute` di React Router. | Mencegah akses langsung oleh `customer` maupun pengguna tanpa token ke endpoint `/api/admin/*` sekaligus menjaga navigasi halaman di frontend. |
+| **5** | **Minimal 4 Modul CRUD via REST API + API Resources** | Membangun 4 modul CRUD Admin via REST API (`categories`, `products`, `orders`, `users`) lengkap dengan *API Resource*, *search*, *filter*, *sorting*, dan *pagination*. | Memastikan format respons JSON konsisten (`success`, `message`, `data`, `meta`), validasi tetap terpusat di backend Laravel (`422`), dan pesan error ditampilkan jelas di React. |
+| **6** | **Fitur Bisnis Baru Tema Penjualan** | Menambahkan **Keranjang Belanja (`CartPage`)**, **Checkout Multi-Item**, dan **Laporan Penjualan (`SalesReportPage` + `GET /api/admin/reports/sales`)**. | Melengkapi alur bisnis e-commerce nyata: pelanggan bisa belanja banyak item sekaligus, sementara admin bisa memantau rekap omzet per rentang tanggal, status, dan Top 5 produk terlaris. |
+| **7** | **Penanganan State UI di React** | Menambahkan komponen reusable `LoadingState`, `EmptyState`, `ErrorAlert`, dan `PaginationBar` di seluruh halaman. | Memberikan pengalaman pengguna (*UX*) yang responsif saat menunggu respons API, saat hasil pencarian/data kosong, maupun saat terjadi error validasi dari server. |
+
+---
+
+## 3. Target Pengguna & Hak Akses (Role)
+
+| Role | Hak Akses & Fitur Utama | Route Utama (React) |
+| :--- | :--- | :--- |
+| **`admin`** | Akses penuh ke Executive Dashboard (KPI & Chart.js), CRUD Kategori, CRUD Produk (multi-image upload + live preview), CRUD Pesanan & verifikasi bukti bayar (auto-restock saat cancelled), CRUD Pengguna & Role, serta **Laporan Penjualan**. | `/admin/dashboard`, `/admin/reports`, `/admin/*` |
+| **`customer`** | Menjelajahi katalog publik, detail produk, mengelola **Keranjang Belanja**, melakukan **Checkout Multi-Item**, melihat riwayat pesanan beserta rincian item, dan mengunggah bukti pembayaran. Ditolak (`403 Forbidden`) jika mengakses endpoint `/api/admin/*`. | `/`, `/product/:slug`, `/cart`, `/my-orders` |
 
 ---
 
 ## 4. Rancangan Database & Entity Relationship Diagram (ERD)
 
-### 4.1 Diagram Relasi Entitas (Mermaid ERD)
-
+### 4.1 Diagram Relasi Entitas (6 Tabel Utama)
 ```mermaid
 erDiagram
+    USERS ||--o{ CART_ITEMS : "owns (1:N)"
     USERS ||--o{ ORDERS : "places (1:N)"
     CATEGORIES ||--o{ PRODUCTS : "has (1:N)"
-    PRODUCTS ||--o{ ORDERS : "ordered_in (1:N)"
+    PRODUCTS ||--o{ CART_ITEMS : "added_to (1:N)"
+    PRODUCTS ||--o{ ORDER_ITEMS : "purchased_in (1:N)"
+    ORDERS ||--|{ ORDER_ITEMS : "contains (1:N)"
 
     USERS {
         bigint id PK
-        string name "nullable"
+        string name
         string username UK
         string email UK
         string password
         enum role "admin, customer"
-        string remember_token "nullable"
         timestamp created_at
-        timestamp updated_at
     }
 
     CATEGORIES {
         bigint id PK
         string name
         string slug UK
-        text description "nullable"
+        text description
         timestamp created_at
-        timestamp updated_at
     }
 
     PRODUCTS {
@@ -95,168 +77,180 @@ erDiagram
         enum size "S, M, L, XL, XXL"
         unsignedInteger price
         unsignedInteger stock
-        string image "nullable (cover)"
-        json images "nullable (gallery)"
+        string image
+        json images
         text description
+    }
+
+    CART_ITEMS {
+        bigint id PK
+        bigint user_id FK
+        bigint product_id FK
+        unsignedInteger quantity
         timestamp created_at
-        timestamp updated_at
     }
 
     ORDERS {
         bigint id PK
         string order_code UK
         bigint user_id FK
-        bigint product_id FK
+        bigint product_id FK "nullable"
         unsignedInteger quantity
         unsignedBigInteger total_price
         text shipping_address
         string payment_proof "nullable"
         enum status "pending, paid, shipped, completed, cancelled"
         timestamp created_at
-        timestamp updated_at
+    }
+
+    ORDER_ITEMS {
+        bigint id PK
+        bigint order_id FK
+        bigint product_id FK
+        unsignedInteger quantity
+        unsignedInteger unit_price
+        unsignedBigInteger subtotal
     }
 ```
 
-### 4.2 Spesifikasi Tabel Database
-
-1. **`users`:** Menyimpan data kredensial login, username unik, nama pengguna, dan penentu hak akses melalui kolom enum `role` (`admin` atau `customer`).
-2. **`categories`:** Menyimpan data master kategori pakaian (_Baju, Jacket, Sweater, Hoodie_) beserta slug URL otomatis.
-3. **`products`:** Menyimpan katalog pakaian TheHoodZ, relasi ke kategori (`category_id`), atribut ukuran, harga, stok, path foto cover utama (`image`), dan array path foto galeri (`images` JSON).
-4. **`orders`:** Menyimpan riwayat transaksi belanja langsung pelanggan, kode unik pesanan (`order_code`), relasi pembeli (`user_id`), relasi produk (`product_id`), kuantitas, total tagihan, alamat pengiriman, path foto bukti transfer (`payment_proof`), dan status pesanan.
-
----
-
-## 5. Dokumentasi Screenshot Semua Fitur
-
-### 5.1 Storefront & Alur Pelanggan
-
-#### 1. Halaman Utama Katalog Produk (Home Storefront)
-
-Menampilkan Hero Banner Urban Streetwear, Ticker Marquee, Filter Kategori, Pencarian, Paginasi Kustom TheHoodZ, dan Grid 5 Produk per baris.
-![Storefront Home](screenshots/01_storefront_home.png)
-
-#### 2. Halaman Detail Produk & Formulir Direct Checkout
-
-Menampilkan galeri foto produk interaktif dengan thumbnail sudut pandang berbeda, spesifikasi ukuran dan bahan, serta formulir pembelian langsung.
-![Detail Produk](screenshots/02_product_detail.png)
-
-#### 3. Halaman Login Pengguna
-
-Formulir masuk ke akun TheHoodZ untuk Administrator dan Pelanggan menggunakan email dan password.
-![Login Page](screenshots/03_login_page.png)
-
-#### 4. Halaman Registrasi Pelanggan Baru
-
-Formulir pendaftaran akun customer baru dengan validasi username unik, email, dan konfirmasi password.
-![Register Page](screenshots/04_register_page.png)
-
-#### 5. Riwayat Pesanan Saya (Customer Order History)
-
-Daftar seluruh transaksi yang dilakukan oleh customer yang sedang login, status pesanan (_Pending, Paid, Shipped, Completed_), serta modal unggah bukti bayar.
-![Customer Orders](screenshots/11_customer_orders.png)
+### 4.2 Penjelasan Tabel & Relasi
+1. **`users`**: Data kredensial akun (`password` di-hash `bcrypt`), `username` unik, dan `role` (`admin` / `customer`). Berelasi `1:N` ke `cart_items` dan `orders`.
+2. **`categories`**: Kategori pakaian (*Baju, Jacket, Sweater, Hoodie*). Berelasi `1:N` ke `products`.
+3. **`products`**: Katalog pakaian lengkap dengan ukuran, harga, stok, foto cover (`image`), dan galeri multi-foto (`images` JSON). Berelasi `N:1` ke `categories` serta `1:N` ke `cart_items` dan `order_items`.
+4. **`cart_items` *(Baru — UAS)***: Menyimpan item keranjang belanja per user (`unique(user_id, product_id)`).
+5. **`orders`**: Header transaksi pesanan (`order_code`, `total_price`, `shipping_address`, `payment_proof`, `status`). Berelasi `1:N` ke `order_items`.
+6. **`order_items` *(Baru — UAS)***: Rincian setiap produk yang dibeli dalam satu transaksi (`unit_price`, `quantity`, `subtotal`), mendukung pembelian multi-item dari keranjang.
 
 ---
 
-### 5.2 Backoffice Dashboard Admin
+## 5. Dokumentasi Endpoint REST API
 
-#### 6. Executive Dashboard Utama Admin
+**Base URL Lokal:** `http://127.0.0.1:8000/api`  
+**Header Standar:** `Accept: application/json` (dan `Authorization: Bearer <token>` untuk endpoint terlindungi).
 
-Menampilkan 4 KPI summary cards, grafik pendapatan bulanan (_Chart.js Area Chart_), grafik persebaran stok per kategori (_Chart.js Doughnut Chart_), pipeline status transaksi, tabel 5 pesanan terbaru, dan alert stok menipis.
-![Admin Dashboard](screenshots/05_admin_dashboard.png)
+### 5.1 Autentikasi & Publik
+| Method | Endpoint | Auth | Fungsi | Parameter / Body Utama |
+| :--- | :--- | :---: | :--- | :--- |
+| `POST` | `/api/register` | Public | Registrasi customer baru | `username`, `name`, `email`, `password`, `password_confirmation` |
+| `POST` | `/api/login` | Public | Login & terbitkan token Sanctum | `email`, `password` |
+| `GET` | `/api/me` | Sanctum | Ambil profil user aktif | - |
+| `POST` | `/api/logout` | Sanctum | Revoke token aktif | - |
+| `GET` | `/api/categories` | Public | Daftar kategori + jumlah produk | - |
+| `GET` | `/api/products` | Public | Katalog produk | `?search=`, `?category=`, `?size=`, `?sort=`, `?page=`, `?per_page=` |
+| `GET` | `/api/products/{slug}` | Public | Detail produk + galeri + produk serupa | Path `slug` |
 
-#### 7. Modul CRUD 1: Manajemen Kategori Pakaian
+### 5.2 Customer (Keranjang, Checkout & Pesanan) — Middleware: `auth:sanctum`, `role:customer,admin`
+| Method | Endpoint | Fungsi | Parameter / Body Utama |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/cart` | Ambil isi keranjang & total harga | - |
+| `POST` | `/api/cart` | Tambah produk ke keranjang | `product_id`, `quantity` |
+| `PUT` | `/api/cart/{cartItem}` | Ubah jumlah item keranjang | `quantity` |
+| `DELETE` | `/api/cart/{cartItem}` | Hapus item dari keranjang | - |
+| `POST` | `/api/checkout` | Checkout dari keranjang / direct | `shipping_address`, `payment_proof` (file, opsional), `product_id` (opsional) |
+| `GET` | `/api/my-orders` | Riwayat pesanan user + `order_items` | - |
+| `POST` | `/api/my-orders/{order}/upload-proof` | Unggah/ganti bukti transfer | `payment_proof` (`multipart/form-data`, max 2MB) |
 
-Daftar kategori pakaian TheHoodZ dengan integrasi DataTables (Search, Sort, Pagination), relasi jumlah produk terkait, serta tombol aksi.
-![Admin Categories](screenshots/06_admin_categories.png)
+### 5.3 Admin Backoffice — Middleware: `auth:sanctum`, `role:admin`
+| Method | Endpoint | Fungsi | Parameter / Body Utama |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/admin/dashboard` | Ringkasan KPI, data Chart.js, pesanan terbaru, stok menipis | - |
+| `GET` | `/api/admin/reports/sales` | **Laporan Penjualan** (omzet, top 5 produk, rincian transaksi) | `?start_date=`, `?end_date=`, `?status=` |
+| `GET/POST/PUT/DELETE` | `/api/admin/categories` | CRUD Kategori Pakaian | `name`, `description`, `?search=`, `?page=` |
+| `GET/POST/PUT/DELETE` | `/api/admin/products` | CRUD Produk + multi-image upload | `category_id`, `name`, `size`, `price`, `stock`, `description`, `images[]` |
+| `GET/POST/PUT/DELETE` | `/api/admin/orders` | CRUD Pesanan & update status | `status`, `shipping_address`, `payment_proof`, `?status=`, `?search=` |
+| `GET/POST/PUT/DELETE` | `/api/admin/users` | CRUD Akun Pengguna & Role | `name`, `username`, `email`, `role`, `password`, `?search=`, `?role=` |
 
-#### 8. Modul CRUD 2: Inventaris Produk Pakaian
-
-Tabel inventaris produk pakaian lengkap dengan thumbnail foto, badge kategori, ukuran, harga satuan, stok, serta opsi preview toko, edit, dan hapus.
-![Admin Products](screenshots/07_admin_products.png)
-
-#### 9. Form Input Produk Baru dengan Multi-Image Upload & Live Preview
-
-Formulir penambahan pakaian baru dengan fitur unggah multi-gambar, drag & drop, serta live preview otomatis dengan penanda foto cover utama vs foto galeri.
-![Admin Create Product](screenshots/08_admin_create_product.png)
-
-#### 10. Modul CRUD 3: Manajemen Pesanan & Verifikasi Bukti Bayar
-
-Daftar pesanan dengan filter status cepat (_All, Pending, Paid, Shipped, Completed, Cancelled_), preview bukti transfer pelanggan, dan pengelolaan logistik.
-![Admin Orders](screenshots/09_admin_orders.png)
-
-#### 11. Modul CRUD 4: Manajemen Pengguna & Otorisasi Role
-
-Pengelolaan seluruh akun pengguna terdaftar, penambahan akun baru, pengaturan role hak akses (`admin` atau `customer`), dan proteksi keamanan akun aktif.
-![Admin Users](screenshots/10_admin_users.png)
-
----
-
-## 6. Petunjuk Instalasi & Menjalankan Aplikasi
-
-### Persyaratan Sistem:
-
-- PHP >= 8.2
-- Composer >= 2.x
-- MySQL / MariaDB (melalui XAMPP atau MySQL Server lokal)
-- Web Browser Modern (Chrome, Edge, Firefox)
-
-### Langkah-Langkah Menjalankan:
-
-1. **Clone atau Buka Direktori Repositori:**
-
-    ```bash
-    cd "d:\VS Code\TheHoodZ"
-    ```
-
-2. **Pastikan Dependensi Terinstal:**
-
-    ```bash
-    composer install
-    ```
-
-3. **Konfigurasi Lingkungan (`.env`):**
-   Pastikan konfigurasi database pada berkas `.env` mengarah ke database MySQL Anda:
-
-    ```env
-    APP_NAME="TheHoodZ"
-    APP_ENV=local
-    APP_KEY=base64:KNCDze2cSJ4X46q9Ymmf/CmzRBL2uFnty7VFKDfvvbE=
-    APP_DEBUG=true
-    APP_URL=http://localhost:8000
-
-    DB_CONNECTION=mysql
-    DB_HOST=127.0.0.1
-    DB_PORT=3306
-    DB_DATABASE=thehoodz
-    DB_USERNAME=root
-    DB_PASSWORD=
-    ```
-
-4. **Migrasi Database & Seeding Data Awal:**
-   Jalankan perintah berikut untuk membuat struktur 4 tabel dan mengisi data awal akun, kategori, produk, serta sampel pesanan:
-
-    ```bash
-    php artisan migrate:fresh --seed
-    ```
-
-5. **Hubungkan Storage Symlink (Untuk Gambar & Bukti Bayar):**
-
-    ```bash
-    php artisan storage:link
-    ```
-
-6. **Jalankan Server Lokal Laravel:**
-    ```bash
-    php artisan serve
-    ```
-    Aplikasi dapat diakses melalui browser pada alamat: **`http://127.0.0.1:8000`**
+### 5.4 Contoh Response JSON (`POST /api/login`)
+```json
+{
+  "success": true,
+  "message": "Login berhasil.",
+  "data": {
+    "token": "1|xYzAbCdEfGhIjKlMnOpQrStUvWxYz...",
+    "user": {
+      "id": 1,
+      "name": "Admin TheHoodZ",
+      "username": "admin",
+      "email": "admin@thehoodz.com",
+      "role": "admin"
+    }
+  }
+}
+```
 
 ---
 
-## 7. Kredensial Akun untuk Pengujian & Demonstrasi
+## 6. Screenshot Halaman & Fitur Utama (React SPA + Laravel API)
 
-| Role Pengguna             | Alamat Email                                    | Kata Sandi         | Akses Utama                                                   |
-| :------------------------ | :---------------------------------------------- | :----------------- | :------------------------------------------------------------ |
-| **Administrator (Admin)** | `admin@thehoodz.com`                            | `password123`      | `http://127.0.0.1:8000/admin/dashboard`                       |
-| **Pelanggan (Customer)**  | `customer@thehoodz.com`                         | `password123`      | `http://127.0.0.1:8000` dan `http://127.0.0.1:8000/my-orders` |
-| **Customer Baru**         | Dapat mendaftar mandiri melalui menu `REGISTER` | Minimal 8 karakter | Langsung dialihkan ke Storefront                              |
+### 6.1 Storefront & Alur Pelanggan
+#### 1. Halaman Utama Katalog Storefront (5 Produk Unik + 2 Varian)
+![Storefront Home](docs/screenshots/uas_01_home.png)
+
+#### 2. Halaman Detail Produk & Galeri Multi-Gambar
+![Detail Produk](docs/screenshots/uas_02_product_detail.png)
+
+#### 3. Halaman Login Pengguna (Sanctum Token Auth)
+![Login Page](docs/screenshots/uas_03_login.png)
+
+#### 4. Keranjang Belanja & Multi-Item Checkout *(Fitur Baru UAS)*
+![Cart Page](docs/screenshots/uas_04_cart.png)
+
+#### 5. Riwayat Pesanan Saya & Upload Bukti Bayar
+![My Orders](docs/screenshots/uas_05_my_orders.png)
+
+### 6.2 Backoffice Admin Dashboard
+#### 6. Executive Dashboard Admin (KPI + Chart.js + Low Stock Alert)
+![Admin Dashboard](docs/screenshots/uas_06_admin_dashboard.png)
+
+#### 7. Modul CRUD Produk Pakaian Admin
+![Admin Products](docs/screenshots/uas_07_admin_products.png)
+
+#### 8. Modul CRUD Pesanan & Verifikasi Bukti Bayar
+![Admin Orders](docs/screenshots/uas_08_admin_orders.png)
+
+#### 9. Laporan Penjualan & Top 5 Produk Terlaris *(Fitur Baru UAS)*
+![Admin Sales Report](docs/screenshots/uas_09_admin_sales_report.png)
+
+#### 10. Modul CRUD Manajemen User & Role
+![Admin Users](docs/screenshots/uas_10_admin_users.png)
+
+---
+
+## 7. Cara Menjalankan Aplikasi (Backend + Frontend)
+
+### Prasyarat
+- PHP `>= 8.2`, Composer `>= 2.x`, Node.js `>= 18.x`, dan MySQL/MariaDB.
+
+### Langkah 1 — Jalankan Backend Laravel REST API
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan serve --port=8000
+```
+*(API aktif di `http://127.0.0.1:8000/api`)*
+
+### Langkah 2 — Jalankan Frontend React SPA
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+*(Aplikasi React aktif di `http://localhost:5173`)*
+
+### Langkah 3 — Pengujian Otomatis API
+```bash
+php artisan test tests/Feature/ApiFlowTest.php
+```
+
+---
+
+## 8. Akun Pengujian Default (Seeder)
+
+| Role | Email | Password | Akses |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `admin@thehoodz.com` | `password123` | Dashboard, 4 Modul CRUD, Laporan Penjualan |
+| **Customer** | `customer@thehoodz.com` | `password123` | Katalog, Keranjang Belanja, Checkout, Pesanan Saya |

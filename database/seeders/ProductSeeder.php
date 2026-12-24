@@ -7,21 +7,22 @@ use App\Models\Product;
 use Illuminate\Database\Seeder;
 
 /**
- * Seeder untuk 8 produk awal pakaian TheHoodZ (2 produk per kategori).
+ * Seeder 7 produk mockup TheHoodZ (5 produk berbeda + 2 produk varian sama).
  */
 class ProductSeeder extends Seeder
 {
     /**
-     * Menjalankan seeding data produk TheHoodZ.
+     * Menjalankan seeding data mockup produk pakaian TheHoodZ.
      */
     public function run(): void
     {
-        $hoodie = Category::where('slug', 'hoodie')->first();
-        $jacket = Category::where('slug', 'jacket')->first();
-        $sweater = Category::where('slug', 'sweater')->first();
-        $baju = Category::where('slug', 'baju')->first();
+        $hoodie = Category::where('slug', 'hoodie')->firstOrFail();
+        $jacket = Category::where('slug', 'jacket')->firstOrFail();
+        $sweater = Category::where('slug', 'sweater')->firstOrFail();
+        $baju = Category::where('slug', 'baju')->firstOrFail();
 
         $products = [
+            // 5 Produk Mockup Masing-Masing Berbeda
             [
                 'category_id' => $hoodie->id,
                 'name' => 'THZ Signature Boxy Heavy Hoodie Black',
@@ -29,20 +30,9 @@ class ProductSeeder extends Seeder
                 'size' => 'L',
                 'price' => 320000,
                 'stock' => 25,
-                'image' => 'products/hoodie-boxy-black.svg',
-                'images' => ['products/hoodie-boxy-black.svg', 'products/detail-angle-1.svg', 'products/detail-angle-2.svg'],
-                'description' => 'Heavyweight cotton fleece 380 gsm. Boxy fit drop-shoulder cut dengan saku kanguru ganda dan tali serut metal aglet.',
-            ],
-            [
-                'category_id' => $hoodie->id,
-                'name' => 'THZ Acid Washed Charcoal Hoodie',
-                'slug' => 'thz-acid-washed-charcoal-hoodie',
-                'size' => 'XL',
-                'price' => 345000,
-                'stock' => 15,
-                'image' => 'products/hoodie-acid-washed.svg',
-                'images' => ['products/hoodie-acid-washed.svg', 'products/detail-angle-1.svg'],
-                'description' => 'Treatment acid wash unik pada kain terry fleece 360 gsm. Menghasilkan gradasi warna monokrom vintage streetwear.',
+                'image' => 'products/hoodie-boxy-black.jpg',
+                'images' => ['products/hoodie-boxy-black.jpg', 'products/detail-fabric-spec.svg'],
+                'description' => 'Heavyweight cotton fleece 380 gsm dengan potongan boxy drop-shoulder, saku kanguru ganda, dan woven tag neon lime khas TheHoodZ.',
             ],
             [
                 'category_id' => $jacket->id,
@@ -50,10 +40,10 @@ class ProductSeeder extends Seeder
                 'slug' => 'thz-urban-tactical-coach-jacket-olive',
                 'size' => 'L',
                 'price' => 350000,
-                'stock' => 12,
-                'image' => 'products/jacket-coach-olive.svg',
-                'images' => ['products/jacket-coach-olive.svg', 'products/detail-angle-2.svg'],
-                'description' => 'Bahan taslan water-repellent dengan lapisan dalam furing jaring bernapas. Dilengkapi kancing snap matte black.',
+                'stock' => 14,
+                'image' => 'products/jacket-coach-olive.jpg',
+                'images' => ['products/jacket-coach-olive.jpg', 'products/detail-fabric-spec.svg'],
+                'description' => 'Bahan taslan water-repellent warna army olive dengan furing jaring bernapas dan kancing snap matte black.',
             ],
             [
                 'category_id' => $jacket->id,
@@ -62,9 +52,9 @@ class ProductSeeder extends Seeder
                 'size' => 'M',
                 'price' => 450000,
                 'stock' => 8,
-                'image' => 'products/jacket-varsity-black.svg',
-                'images' => ['products/jacket-varsity-black.svg', 'products/detail-angle-1.svg'],
-                'description' => 'Kombinasi wol premium pada badan dengan lengan semi-kulit sintetis tebal. Grafis bordir chenille khas TheHoodZ.',
+                'image' => 'products/jacket-varsity-black.jpg',
+                'images' => ['products/jacket-varsity-black.jpg', 'products/detail-fabric-spec.svg'],
+                'description' => 'Kombinasi badan wol hitam pekat dengan lengan semi-kulit matte dan rib kerah bergaris aksen acid neon lime.',
             ],
             [
                 'category_id' => $sweater->id,
@@ -73,20 +63,9 @@ class ProductSeeder extends Seeder
                 'size' => 'XL',
                 'price' => 275000,
                 'stock' => 18,
-                'image' => 'products/sweater-vintage-grey.svg',
-                'images' => ['products/sweater-vintage-grey.svg', 'products/detail-angle-2.svg'],
-                'description' => 'Crewneck sweatshirt katun fleece 330 gsm dengan rib leher tebal anti melar. Sablon high-density logo THZ.',
-            ],
-            [
-                'category_id' => $sweater->id,
-                'name' => 'THZ Oversized Desert Sand Sweater',
-                'slug' => 'thz-oversized-desert-sand-sweater',
-                'size' => 'L',
-                'price' => 285000,
-                'stock' => 20,
-                'image' => 'products/sweater-oversized-sand.svg',
-                'images' => ['products/sweater-oversized-sand.svg', 'products/detail-angle-1.svg'],
-                'description' => 'Warna earth tone earthy sand dengan potongan ultra-relaxed. Nyaman digunakan harian maupun cuaca dingin.',
+                'image' => 'products/sweater-crewneck-grey.jpg',
+                'images' => ['products/sweater-crewneck-grey.jpg', 'products/detail-fabric-spec.svg'],
+                'description' => 'Crewneck sweatshirt katun fleece 330 gsm vintage wash dengan rib leher dan pergelangan tangan tebal anti melar.',
             ],
             [
                 'category_id' => $baju->id,
@@ -95,20 +74,33 @@ class ProductSeeder extends Seeder
                 'size' => 'M',
                 'price' => 165000,
                 'stock' => 40,
-                'image' => 'products/baju-heavy-white.svg',
-                'images' => ['products/baju-heavy-white.svg', 'products/detail-angle-1.svg'],
-                'description' => 'Cotton combed 16s heavy knit 235 gsm. Kerah tebal 3cm dengan sablon discharge grafis streetwear di punggung.',
+                'image' => 'products/tshirt-graphic-white.jpg',
+                'images' => ['products/tshirt-graphic-white.jpg', 'products/detail-fabric-spec.svg'],
+                'description' => 'Cotton combed 16s heavy knit 235 gsm warna raw white dengan sablon tipografi brutalist THE HOODZ kontras tinggi.',
+            ],
+
+            // 2 Produk Mockup Sama (Varian Ukuran Berbeda dari Produk yang Sama)
+            [
+                'category_id' => $hoodie->id,
+                'name' => 'THZ Signature Boxy Heavy Hoodie Black (Size M)',
+                'slug' => 'thz-signature-boxy-heavy-hoodie-black-m',
+                'size' => 'M',
+                'price' => 320000,
+                'stock' => 4,
+                'image' => 'products/hoodie-boxy-black.jpg',
+                'images' => ['products/hoodie-boxy-black.jpg', 'products/detail-fabric-spec.svg'],
+                'description' => 'Varian ukuran M dari THZ Signature Boxy Heavy Hoodie Black berbahan cotton fleece 380 gsm.',
             ],
             [
-                'category_id' => $baju->id,
-                'name' => 'THZ Stealth Pocket Tee Pitch Black',
-                'slug' => 'thz-stealth-pocket-tee-pitch-black',
-                'size' => 'L',
-                'price' => 155000,
-                'stock' => 30,
-                'image' => 'products/baju-stealth-black.svg',
-                'images' => ['products/baju-stealth-black.svg', 'products/detail-angle-2.svg'],
-                'description' => 'T-shirt saku dada minimalis beraksen woven patch THZ neon. Bahan katun 20s lembut dan sejuk.',
+                'category_id' => $hoodie->id,
+                'name' => 'THZ Signature Boxy Heavy Hoodie Black (Size XL)',
+                'slug' => 'thz-signature-boxy-heavy-hoodie-black-xl',
+                'size' => 'XL',
+                'price' => 320000,
+                'stock' => 12,
+                'image' => 'products/hoodie-boxy-black.jpg',
+                'images' => ['products/hoodie-boxy-black.jpg', 'products/detail-fabric-spec.svg'],
+                'description' => 'Varian ukuran XL dari THZ Signature Boxy Heavy Hoodie Black berbahan cotton fleece 380 gsm.',
             ],
         ];
 

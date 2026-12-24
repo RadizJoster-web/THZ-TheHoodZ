@@ -1,0 +1,90 @@
+:root {
+  --admin-bg-canvas: #09090b;
+  --admin-bg-card: #121215;
+  --admin-bg-subtle: #18181c;
+  --admin-border: #222226;
+  --admin-text-main: #f4f4f5;
+  --admin-text-muted: #71717a;
+  --admin-emerald: #10b981;
+  --admin-rose: #f43f5e;
+  --admin-amber: #f59e0b;
+}
+
+.admin-shell {
+  background-color: var(--admin-bg-canvas);
+  color: var(--admin-text-main);
+  min-height: 100vh;
+}
+
+.text-emerald { color: var(--admin-emerald) !important; }
+.text-rose { color: var(--admin-rose) !important; }
+.text-amber { color: var(--admin-amber) !important; }
+
+.card-admin {
+  background-color: var(--admin-bg-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+}
+
+.admin-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  z-index: 1040;
+  background-color: var(--admin-bg-canvas);
+  border-right: 1px solid var(--admin-border);
+  overflow-y: auto;
+  transition: transform 0.25s ease;
+}
+
+.admin-main-wrapper {
+  margin-left: 240px;
+  min-height: 100vh;
+  padding: 1.5rem 2rem;
+}
+
+.active-admin-pill {
+  background-color: #1c1c21 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.text-muted-admin {
+  color: var(--admin-text-muted) !important;
+  border-radius: 6px;
+}
+
+.text-muted-admin:hover {
+  background-color: var(--admin-bg-subtle);
+  color: var(--admin-text-main) !important;
+}
+
+.table-admin {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: #18181c;
+  --bs-table-color: var(--admin-text-main);
+  --bs-table-border-color: var(--admin-border);
+}
+
+.table-admin thead th {
+  color: var(--admin-text-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1030;
+}
+
+@media (max-width: 991.98px) {
+  .admin-sidebar { transform: translateX(-100%); }
+  .admin-sidebar.show { transform: translateX(0); }
+  .admin-main-wrapper { margin-left: 0; padding: 1rem; }
+}

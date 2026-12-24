@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Model entitas pesanan/transaksi pelanggan TheHoodZ.
@@ -48,10 +49,18 @@ class Order extends Model
     }
 
     /**
-     * Relasi ke produk yang dipesan.
+     * Relasi ke produk utama (untuk kompatibilitas single-item).
      */
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    /**
+     * Relasi one-to-many ke seluruh detail item pada pesanan ini.
+     */
+    public function items(): HasMany
+    {
+        return $this->hasMany(OrderItem::class);
     }
 }
